@@ -12,9 +12,10 @@ public class MainActivity extends Activity {
         super.onCreate(savedInstanceState);
 
         TextView text = new TextView(this);
-        text.setText("TIRI App is running!");
-        text.setTextSize(24);
+        text.setText("أقوى الزخارف");
+        text.setTextSize(30);
         text.setGravity(Gravity.CENTER);
+        text.setTextDirection(TextView.TEXT_DIRECTION_RTL);
 
         setContentView(text);
     }
