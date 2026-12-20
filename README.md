@@ -1,2 +1,0 @@
-# AndroidProject
-Cloud APK Builder
