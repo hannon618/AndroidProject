@@ -1,4 +1,4 @@
-name: Android Cloud Build
+name: Build TIRI APK
 
 on:
   workflow_dispatch:
@@ -8,11 +8,21 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Show build environment
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Build APK
         run: |
-          echo "Cloud build runner is ready"
-          echo "Repository: $GITHUB_REPOSITORY"
-          echo "Branch: $GITHUB_REF_NAME"
+          gradle assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: TIRI-APK
+          path: app/build/outputs/apk/debug/app-debug.apk
