@@ -16,11 +16,11 @@ import java.util.ArrayList;
 
 public class MainActivity extends Activity {
 
-    int bg = Color.rgb(9, 15, 29);
-    int panel = Color.rgb(20, 31, 51);
-    int blue = Color.rgb(35, 155, 245);
-    int white = Color.WHITE;
-    int muted = Color.rgb(155, 174, 198);
+    int bg = Color.rgb(250, 248, 255);
+    int panel = Color.WHITE;
+    int blue = Color.rgb(112, 67, 190);
+    int white = Color.rgb(65, 38, 115);
+    int muted = Color.rgb(135, 125, 155);
 
     LinearLayout root;
     EditText input;
@@ -51,6 +51,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        ServerManager.connect(this);
 
         getWindow().setStatusBarColor(bg);
         getWindow().setNavigationBarColor(bg);
